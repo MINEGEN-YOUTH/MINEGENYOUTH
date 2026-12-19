@@ -1,0 +1,523 @@
+@import "tailwindcss";
+
+/* ============================================================
+   MINEGEN YOUTH — Design System
+   Visual identity: warm cream + white surfaces + gold accent
+   + deep navy blue (matching the MGY logo)
+   Typography: Fraunces (editorial serif) + Space Grotesk
+   (industrial sans) + JetBrains Mono (technical labels)
+   ============================================================ */
+
+@theme inline {
+  /* ---- Color: Surfaces (warm light — cream, white, sand) ---- */
+  --color-ink-950: #ffffff;   /* white — lightest surface (was darkest) */
+  --color-ink-900: #faf5ed;   /* warm cream — primary background */
+  --color-ink-850: #f4ecdd;   /* light cream — elevated surface */
+  --color-ink-800: #ede2cd;   /* sand — card surface */
+  --color-ink-700: #e2d4ba;   /* warm sand — raised card */
+  --color-ink-600: #ccb898;   /* tan — border on light */
+  --color-ink-500: #b8a580;   /* subtle warm border */
+
+  /* ---- Color: Bone / Warm neutrals ---- */
+  --color-bone-50:  #f6f2ea;  /* warm white — primary light bg */
+  --color-bone-100: #efe9dc;  /* off-white */
+  --color-bone-200: #e3dcc9;  /* muted sand */
+  --color-bone-300: #c8bfa8;  /* muted clay */
+  --color-bone-400: #a89e87;  /* warm gray */
+
+  /* ---- Color: Foreground text (deep navy blue from logo, on light bg) ---- */
+  --color-fg-dark:  #0b1f4d;  /* deep navy — darkest text */
+  --color-fg-light: #0b1f4d;  /* primary text — deep navy blue */
+  --color-fg-muted: #5a6b8a;  /* muted text — slate blue */
+  --color-fg-soft:  #34416b;  /* soft text — deeper navy */
+
+  /* ---- Color: Primary accent — gold (from logo ring + crescent) ---- */
+  --color-copper-400: #d4af37;  /* bright gold — hover */
+  --color-copper-500: #c5a028;  /* signature gold */
+  --color-copper-600: #a88820;  /* deep gold */
+  --color-copper-700: #866f1a;  /* burnt gold */
+
+  /* ---- Color: Secondary accent — deep navy blue (from logo text) ---- */
+  --color-gold-400: #2a4a8c;  /* mid navy — hover */
+  --color-gold-500: #0b1f4d;  /* signature navy */
+  --color-gold-600: #081a3e;  /* deep navy */
+  --color-gold-700: #061535;  /* darkest navy */
+
+  --color-oxide-500: #b91c1c;   /* red — for alerts/accents sparingly */
+  --color-oxide-600: #991b1b;
+
+  --color-mineral-500: #65a30d; /* olive green — sustainability */
+  --color-mineral-600: #4d7c0f;
+
+  --color-sulfide-500: #c5a028; /* gold — sparingly */
+
+  /* ---- Typography (wired to next/font CSS variables) ---- */
+  --font-display: var(--font-fraunces), "Times New Roman", serif;
+  --font-sans: var(--font-space-grotesk), "Helvetica Neue", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "Menlo", monospace;
+
+  /* ---- Spacing rhythm ---- */
+  --spacing-section: 7rem;     /* 112px — vertical section padding */
+  --spacing-section-sm: 4rem;
+
+  /* ---- Radius (industrial = minimal) ---- */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+
+  /* ---- Container ---- */
+  --container-max: 1400px;
+}
+
+/* ---- Expose all theme variables as CSS custom properties ---- */
+/* (Needed because @theme inline doesn't create :root variables) */
+:root {
+  --color-ink-950: #ffffff;
+  --color-ink-900: #faf5ed;
+  --color-ink-850: #f4ecdd;
+  --color-ink-800: #ede2cd;
+  --color-ink-700: #e2d4ba;
+  --color-ink-600: #ccb898;
+  --color-ink-500: #b8a580;
+
+  --color-bone-50:  #f6f2ea;
+  --color-bone-100: #efe9dc;
+  --color-bone-200: #e3dcc9;
+  --color-bone-300: #c8bfa8;
+  --color-bone-400: #a89e87;
+
+  --color-fg-dark:  #0b1f4d;
+  --color-fg-light: #0b1f4d;
+  --color-fg-muted: #5a6b8a;
+  --color-fg-soft:  #34416b;
+
+  --color-copper-400: #d4af37;
+  --color-copper-500: #c5a028;
+  --color-copper-600: #a88820;
+  --color-copper-700: #866f1a;
+
+  --color-gold-400: #2a4a8c;
+  --color-gold-500: #0b1f4d;
+  --color-gold-600: #081a3e;
+  --color-gold-700: #061535;
+
+  --color-oxide-500: #b91c1c;
+  --color-oxide-600: #991b1b;
+
+  --color-mineral-500: #65a30d;
+  --color-mineral-600: #4d7c0f;
+
+  --color-sulfide-500: #c5a028;
+
+  --font-display: var(--font-fraunces), "Times New Roman", serif;
+  --font-sans: var(--font-space-grotesk), "Helvetica Neue", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "Menlo", monospace;
+
+  --spacing-section: 7rem;
+  --spacing-section-sm: 4rem;
+  --container-max: 1400px;
+}
+
+/* ---- Base reset ---- */
+* {
+  border-color: var(--color-ink-600);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-ink-900);
+  color: var(--color-fg-light);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-copper-500);
+  color: var(--color-ink-950);
+}
+
+/* ---- Focus ring (accessibility) ---- */
+:focus-visible {
+  outline: 2px solid var(--color-copper-400);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ---- Custom scrollbar ---- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink-950);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink-600);
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-copper-600);
+}
+
+/* ============================================================
+   Typography utility classes
+   ============================================================ */
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--color-copper-400);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: var(--color-copper-500);
+}
+.eyebrow--no-rule::before { display: none; }
+
+.display-1 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.75rem, 6vw, 5.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  font-optical-sizing: auto;
+}
+.display-2 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.display-3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+.italic-accent {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--color-copper-400);
+}
+
+.lead {
+  font-family: var(--font-sans);
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--color-fg-soft);
+  font-weight: 400;
+}
+
+.body-text {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-fg-muted);
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-fg-muted);
+  font-weight: 500;
+}
+
+.stat-number {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--color-fg-light);
+}
+
+/* ============================================================
+   Layout helpers
+   ============================================================ */
+
+.container-site {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+@media (min-width: 768px) {
+  .container-site { padding-inline: 2rem; }
+}
+@media (min-width: 1024px) {
+  .container-site { padding-inline: 3rem; }
+}
+
+.section-pad {
+  padding-block: var(--spacing-section-sm);
+}
+@media (min-width: 768px) {
+  .section-pad { padding-block: var(--spacing-section); }
+}
+
+/* Hairline divider with copper accent */
+.rule-copper {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    var(--color-copper-500) 0%,
+    var(--color-copper-500) 40px,
+    var(--color-ink-600) 40px,
+    var(--color-ink-600) 100%
+  );
+}
+
+/* Grain overlay for cinematic dark sections */
+.grain {
+  position: relative;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  mix-blend-mode: overlay;
+}
+
+/* Subtle scanline pattern for technical accents */
+.scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(197, 160, 40, 0.05) 2px,
+    rgba(197, 160, 40, 0.05) 3px
+  );
+}
+
+/* Image hover zoom container */
+.img-zoom {
+  overflow: hidden;
+}
+.img-zoom img {
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.img-zoom:hover img {
+  transform: scale(1.04);
+}
+
+/* Fade-up reveal animation (used by Reveal component) */
+/* Default: visible. Only hide if JS adds the 'reveal-pending' class */
+.reveal {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+/* Only apply hidden state when JS is active and element hasn't been revealed */
+.reveal.reveal-pending {
+  opacity: 0;
+  transform: translateY(24px);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal.reveal-pending {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html { scroll-behavior: auto; }
+  .img-zoom img { transition: none; }
+}
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+
+/* Brand marquee — MINEGEN YOUTH scrolling continuously (seamless, medium speed) */
+@keyframes brand-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.brand-marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  width: 100%;
+}
+.brand-marquee-track {
+  display: inline-flex;
+  animation: brand-marquee 25s linear infinite;
+  will-change: transform;
+}
+.brand-marquee-track > span {
+  padding-right: 2rem;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  .brand-marquee-track { animation: none; }
+}
+
+/* Slow Ken Burns for hero */
+@keyframes ken-burns {
+  0%   { transform: scale(1.05) translate(0, 0); }
+  100% { transform: scale(1.18) translate(-1.5%, -1.5%); }
+}
+.ken-burns {
+  animation: ken-burns 22s ease-out forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ken-burns { animation: none; }
+}
+
+/* Pulse for status dots */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(201, 123, 74, 0.5); }
+  50% { opacity: 0.7; box-shadow: 0 0 0 6px rgba(201, 123, 74, 0); }
+}
+.pulse-dot {
+  animation: pulse-dot 2.4s ease-in-out infinite;
+}
+
+/* ============================================================
+   Map pin — vibrating live pulse effect
+   ============================================================ */
+@keyframes pin-vibrate {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-1px, 0); }
+  40% { transform: translate(1px, 0); }
+  60% { transform: translate(0, -1px); }
+  80% { transform: translate(0, 1px); }
+}
+@keyframes pin-ring-pulse {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+.mgy-map-pin {
+  animation: pin-vibrate 0.8s ease-in-out infinite;
+}
+.mgy-map-pin span {
+  position: relative;
+}
+.mgy-map-pin span::before,
+.mgy-map-pin span::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid #c5a028;
+  transform: translate(-50%, -50%);
+  animation: pin-ring-pulse 2s ease-out infinite;
+}
+.mgy-map-pin span::after {
+  animation-delay: 1s;
+}
+
+/* ============================================================
+   Card hover vibration + lift effects
+   ============================================================ */
+@keyframes card-wiggle {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  25% { transform: rotate(0.4deg) translateY(-2px); }
+  75% { transform: rotate(-0.4deg) translateY(-2px); }
+}
+.card-vibrate {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.3s ease;
+}
+.card-vibrate:hover {
+  animation: card-wiggle 0.5s ease-in-out;
+  transform: translateY(-6px);
+  box-shadow: 0 12px 40px rgba(11, 31, 77, 0.15), 0 4px 12px rgba(197, 160, 40, 0.1);
+}
+
+/* Subtle continuous float for feature cards */
+@keyframes card-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+.card-float:hover {
+  animation: card-float 3s ease-in-out infinite;
+}
+
+/* Glow pulse on hover for cards with gold borders */
+@keyframes gold-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(197, 160, 40, 0); }
+  50% { box-shadow: 0 0 20px 4px rgba(197, 160, 40, 0.2); }
+}
+.card-glow:hover {
+  animation: gold-glow 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mgy-map-pin { animation: none; }
+  .mgy-map-pin span::before,
+  .mgy-map-pin span::after { animation: none; display: none; }
+  .card-vibrate:hover { animation: none; transform: none; }
+  .card-float:hover { animation: none; }
+  .card-glow:hover { animation: none; }
+}
+
+/* Leaflet overrides */
+.leaflet-container {
+  background: var(--color-ink-850) !important;
+  font-family: var(--font-mono) !important;
+}
+.leaflet-popup-content-wrapper {
+  background: var(--color-ink-800) !important;
+  color: var(--color-fg-light) !important;
+  border: 1px solid var(--color-ink-600) !important;
+  border-radius: 2px !important;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6) !important;
+}
+.leaflet-popup-tip {
+  background: var(--color-ink-800) !important;
+  border: 1px solid var(--color-ink-600) !important;
+}
+.leaflet-popup-close-button {
+  color: var(--color-fg-muted) !important;
+}
+.leaflet-control-zoom a {
+  background: var(--color-ink-800) !important;
+  color: var(--color-fg-light) !important;
+  border: 1px solid var(--color-ink-600) !important;
+}
+.leaflet-control-attribution {
+  background: rgba(14,16,19,0.85) !important;
+  color: var(--color-fg-muted) !important;
+}
+.leaflet-control-attribution a {
+  color: var(--color-copper-400) !important;
+}
+
