@@ -491,6 +491,9 @@ body {
 
 /* Leaflet overrides */
 .leaflet-container {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
   background: var(--color-ink-850) !important;
   font-family: var(--font-mono) !important;
 }
