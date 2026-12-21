@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://minegenyouth.example.com";
   const routes = ["", "/about", "/operations", "/expertise", "/sustainability", "/outcomes", "/team", "/contact"];

@@ -4,7 +4,8 @@ const IS_DEV = process.env.NODE_ENV === "development";
 const BUILD_STAMP = new Date().toISOString();
 const APP_VERSION = IS_DEV
   ? "dev-local"
-  : process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 12) ||
+  : process.env.CF_PAGES_COMMIT_SHA?.slice(0, 12) ||
+    process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 12) ||
     process.env.VERCEL_DEPLOYMENT_ID ||
     `mgy-${BUILD_STAMP}`;
 
