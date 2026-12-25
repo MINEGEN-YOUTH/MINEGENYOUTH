@@ -82,41 +82,51 @@ export const NAV: NavItem[] = [
   { label: "Contact", href: "/contact" },
 ];
 
+export type SocialLink = {
+  id: "instagram" | "linkedin";
+  label: string;
+  subtitle: string;
+  href: string;
+  ariaLabel: string;
+};
+
+export const SOCIAL_LINKS: SocialLink[] = [
+  {
+    id: "instagram",
+    label: "Instagram",
+    subtitle: "Follow our community",
+    href: "https://www.instagram.com/p/Dguc11axa7g/",
+    ariaLabel: "Follow MINEGEN YOUTH on Instagram (opens in a new tab)",
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    subtitle: "Connect professionally",
+    href: "https://www.linkedin.com/in/minegen-youth-7a4265455",
+    ariaLabel: "Connect with MINEGEN YOUTH on LinkedIn (opens in a new tab)",
+  },
+];
+
 export const FOOTER_LINKS: { heading: string; links: NavChild[] }[] = [
   {
-    heading: "Organisation",
+    heading: "Quick Navigation",
     links: [
+      { label: "Home", href: "/" },
       { label: "About Us", href: "/about" },
+      { label: "Our Activities", href: "/operations" },
+      { label: "Expertise", href: "/expertise" },
       { label: "Our Team", href: "/team" },
-      { label: "Operations", href: "/operations" },
-      { label: "Contact", href: "/contact" },
+      { label: "Contact Us", href: "/contact" },
     ],
   },
   {
-    heading: "Core Activities",
+    heading: "Programs & Standards",
     links: [
       { label: "Small-Scale Mining", href: "/operations#mining" },
-      { label: "Mining Operations", href: "/operations#mining" },
       { label: "Processing & Value Addition", href: "/operations#processing" },
       { label: "Supply & Services", href: "/operations#services" },
-    ],
-  },
-  {
-    heading: "Responsibility",
-    links: [
       { label: "Sustainability", href: "/sustainability" },
-      { label: "Health & Safety", href: "/sustainability#safety" },
-      { label: "Environment", href: "/sustainability#environment" },
-      { label: "Legal Compliance", href: "/sustainability#compliance" },
-    ],
-  },
-  {
-    heading: "Institution",
-    links: [
-      { label: "University of Dar es Salaam", href: "/about" },
-      { label: "School of Mines & Geosciences", href: "/about" },
-      { label: "MBT Programme", href: "/about" },
-      { label: "Ministry of Minerals", href: "/about" },
+      { label: "Expected Outcomes", href: "/outcomes" },
     ],
   },
 ];

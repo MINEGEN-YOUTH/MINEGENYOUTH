@@ -6,26 +6,15 @@ import { IMAGES } from "@/lib/images";
 import { SITE } from "@/lib/site";
 import { ACTIVITIES, PHASES, VALUES, OPERATING_AREA, TOTAL_MEMBERS, DISCIPLINES } from "@/lib/data";
 import { OperationsMapClient } from "@/components/common/OperationsMapClient";
-import { ArrowRight, MapPin } from "lucide-react";
+import { HeroSlideshow } from "@/components/common/HeroSlideshow";
+import { ArrowRight, ArrowUpRight, Download, FileText, MapPin } from "lucide-react";
 
 export default function Home() {
   return (
     <>
       {/* === HERO === */}
       <section className="relative min-h-[100svh] flex flex-col justify-end overflow-hidden">
-        <div className="absolute inset-0">
-          <Image
-            src={IMAGES.hero_openpit}
-            alt="Mining operations in Tanzania"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover ken-burns"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#061535] via-[#0b1f4d]/70 to-[#0b1f4d]/45" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#061535]/85 via-[#0b1f4d]/30 to-transparent" />
-          <div className="absolute inset-0 scanlines opacity-40" />
-        </div>
+        <HeroSlideshow />
 
         <div className="relative z-10 flex-1 flex items-center pt-32 pb-20">
           <div className="container-site w-full">
@@ -362,8 +351,137 @@ export default function Home() {
         </Container>
       </section>
 
+      {/* === COMPANY BROCHURE === */}
+      <section className="section-pad border-b border-ink-600/30" style={{ background: "var(--color-ink-900)" }} id="brochure">
+        <Container size="wide">
+          <Reveal>
+            <div className="bg-white border border-ink-600/30 grid grid-cols-1 lg:grid-cols-[0.95fr_1.15fr] overflow-hidden shadow-sm">
+              {/* Visual A4 Brochure Cover Preview */}
+              <div
+                className="relative p-8 sm:p-10 lg:p-12 flex flex-col justify-between min-h-[340px] overflow-hidden"
+                style={{ backgroundColor: "#0B1F33" }}
+              >
+                <Image
+                  src={IMAGES.hero_openpit}
+                  alt="MINEGEN YOUTH open-pit operations cover preview"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 45vw"
+                  className="object-cover opacity-25"
+                />
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(155deg, rgba(11,31,51,0.92) 0%, rgba(18,43,69,0.82) 55%, rgba(11,31,51,0.96) 100%)",
+                  }}
+                />
+                <div className="relative z-10 flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <span className="w-11 h-11 rounded-full overflow-hidden border border-[#d4af37]/60 bg-white shrink-0">
+                      <Image
+                        src="/mgy-logo.jpg"
+                        alt="MINEGEN YOUTH logo"
+                        width={44}
+                        height={44}
+                        className="w-full h-full rounded-full object-cover"
+                      />
+                    </span>
+                    <div className="leading-none">
+                      <span className="block font-display text-base font-semibold text-white">
+                        {SITE.name}
+                      </span>
+                      <span className="block font-mono text-[0.55rem] uppercase tracking-[0.18em] text-[#d4af37] mt-1">
+                        {SITE.tagline}
+                      </span>
+                    </div>
+                  </div>
+                  <span className="font-mono text-[0.6rem] uppercase tracking-[0.18em] px-2.5 py-1 border border-[#d4af37]/45 text-[#d4af37] bg-[#122B45]/80">
+                    PDF · 4 Pages
+                  </span>
+                </div>
+
+                <div className="relative z-10 my-8 border-l-2 border-[#c5a028] pl-5">
+                  <div className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-[#d4af37]">
+                    Official Company Profile · {SITE.founded}
+                  </div>
+                  <h3 className="font-display font-light text-2xl sm:text-3xl text-white leading-tight mt-2">
+                    Youth Powering Tanzania&rsquo;s{" "}
+                    <span className="italic text-[#d4af37]">Mineral Value Chain.</span>
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#CBD5E1] mt-3 max-w-md leading-relaxed">
+                    {SITE.institution} · {SITE.school} · {SITE.program}
+                  </p>
+                </div>
+
+                <div className="relative z-10 pt-4 border-t border-[#334155] flex flex-wrap items-center justify-between gap-3 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-[#CBD5E1]">
+                  <span>Geita Region, Tanzania</span>
+                  <span className="text-[#d4af37]">Verified Document</span>
+                </div>
+              </div>
+
+              {/* Brochure Copy & Download Actions */}
+              <div className="p-8 sm:p-10 lg:p-12 flex flex-col justify-center">
+                <span className="eyebrow">Company Profile</span>
+                <h2 className="display-2 mt-5 text-fg-light">
+                  Download Our{" "}
+                  <span className="italic-accent">Company Brochure.</span>
+                </h2>
+                <p className="body-text mt-5 text-base leading-relaxed">
+                  Access the complete MINEGEN YOUTH profile in a printable PDF
+                  brochure covering our group introduction, mission, core mining
+                  and mineral processing services, five technical disciplines
+                  across 13 qualified members, project implementation phases,
+                  sustainability commitments, and official contact details.
+                </p>
+
+                <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  {[
+                    "Introduction & Mission",
+                    "3 Core Activities",
+                    "5 Disciplines · 13 Members",
+                    "4-Phase Execution",
+                    "HSE & Compliance",
+                    "Official Contacts",
+                  ].map((item) => (
+                    <div
+                      key={item}
+                      className="border border-ink-600/35 bg-ink-900 px-3 py-2 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-fg-soft"
+                    >
+                      <span className="text-[#c5a028] mr-1.5">✓</span>
+                      {item}
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-8 flex flex-wrap items-center gap-4">
+                  <a
+                    href="/brochures/minegen-youth-company-brochure.pdf"
+                    download="MINEGEN-YOUTH-Company-Brochure.pdf"
+                    className="group inline-flex items-center justify-center gap-3 font-mono text-[0.72rem] uppercase tracking-[0.14em] px-7 py-4 transition-all min-h-[48px] bg-[#c5a028] hover:bg-[#d4af37] text-[#0b1f4d] font-semibold"
+                  >
+                    <Download className="w-4 h-4 shrink-0" />
+                    <span>Download Company Brochure (PDF)</span>
+                  </a>
+
+                  <a
+                    href="/brochures/minegen-youth-company-brochure.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center justify-center gap-2.5 border border-ink-600 hover:border-copper-500 text-fg-light hover:text-copper-600 font-mono text-[0.72rem] uppercase tracking-[0.14em] px-6 py-4 transition-colors min-h-[48px]"
+                  >
+                    <FileText className="w-4 h-4 shrink-0" />
+                    <span>Preview PDF</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 opacity-75 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </Container>
+      </section>
+
       {/* === CTA === */}
-      <section className="relative py-24 md:py-32 overflow-hidden border-b border-ink-600/30" style={{ background: "var(--color-ink-900)" }}>
+      <section className="relative py-24 md:py-32 overflow-hidden border-b border-ink-600/30" style={{ background: "var(--color-ink-850)" }}>
         <div className="absolute inset-0 scanlines opacity-30" />
         <Container>
           <div className="relative max-w-4xl mx-auto text-center">

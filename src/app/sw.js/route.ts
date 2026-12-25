@@ -5,9 +5,9 @@ const BUILD_STAMP = new Date().toISOString();
 const APP_VERSION = IS_DEV
   ? "dev-local"
   : process.env.CF_PAGES_COMMIT_SHA?.slice(0, 12) ||
-    process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 12) ||
-    process.env.VERCEL_DEPLOYMENT_ID ||
-    `mgy-${BUILD_STAMP}`;
+  process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 12) ||
+  process.env.VERCEL_DEPLOYMENT_ID ||
+  `mgy-${BUILD_STAMP}`;
 
 const SERVICE_WORKER_SOURCE = `/* MINEGEN YOUTH Service Worker (${APP_VERSION}) */
 const SW_VERSION = ${JSON.stringify(APP_VERSION)};
@@ -28,6 +28,7 @@ const ACTIVE_CACHES = new Set([
 const PRECACHE_URLS = [
   "/offline",
   "/mgy-logo.jpg",
+  "/images/hero-openpit.jpg",
   "/icons/icon-192x192.png",
   "/icons/icon-512x512.png",
   "/icons/icon-maskable-512x512.png",
@@ -241,6 +242,11 @@ self.addEventListener("fetch", (event) => {
 
   if (url.pathname.startsWith("/_next/image")) {
     if (IS_DEV) return;
+    event.respondWith(handleNetworkFirstMedia(request, MEDIA_CACHE));
+    return;
+  }
+
+  if (url.pathname.startsWith("/brochures/")) {
     event.respondWith(handleNetworkFirstMedia(request, MEDIA_CACHE));
     return;
   }

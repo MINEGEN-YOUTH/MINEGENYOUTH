@@ -3,9 +3,10 @@ import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { ContactForm } from "@/components/common/ContactForm";
 import { IMAGES } from "@/lib/images";
-import { SITE } from "@/lib/site";
+import { SITE, SOCIAL_LINKS } from "@/lib/site";
 import { OPERATING_AREA } from "@/lib/data";
-import { Mail, MapPin, Phone, ArrowUpRight, GraduationCap } from "lucide-react";
+import { SocialPlatformIcon } from "@/components/ui/SocialIcons";
+import { Mail, MapPin, Phone, ArrowUpRight, GraduationCap, Globe } from "lucide-react";
 
 export const metadata = {
   title: "Contact",
@@ -105,6 +106,33 @@ export default function ContactPage() {
                   </div>
                   <p className="font-display text-base text-fg-light">{SITE.institution}</p>
                   <p className="text-sm text-fg-muted mt-1">{SITE.school}</p>
+                </div>
+              </Reveal>
+
+              <Reveal delay={380}>
+                <div className="bg-white border border-ink-600/30 p-6">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Globe className="w-4 h-4" style={{ color: "#c5a028" }} />
+                    <span className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-fg-light">Official Social Channels</span>
+                  </div>
+                  <div className="flex flex-col gap-2.5 mt-3">
+                    {SOCIAL_LINKS.map((social) => (
+                      <a
+                        key={social.id}
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={social.ariaLabel}
+                        className="flex items-center justify-between px-3.5 py-2.5 border border-ink-600/40 hover:border-[#c5a028] text-sm text-[#0b1f4d] hover:text-[#c5a028] transition-colors group"
+                      >
+                        <span className="inline-flex items-center gap-2.5">
+                          <SocialPlatformIcon id={social.id} className="w-4 h-4" />
+                          <span>{social.label}</span>
+                        </span>
+                        <ArrowUpRight className="w-3.5 h-3.5 opacity-65 group-hover:opacity-100 transition-opacity" />
+                      </a>
+                    ))}
+                  </div>
                 </div>
               </Reveal>
             </div>
