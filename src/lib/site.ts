@@ -95,14 +95,14 @@ export const SOCIAL_LINKS: SocialLink[] = [
     id: "instagram",
     label: "Instagram",
     subtitle: "Follow our community",
-    href: "https://www.instagram.com/p/Dguc11axa7g/",
+    href: "https://www.instagram.com/p/Dgucllaxa7q/?cnvx=MTZrOWRhMmsydGgybA==",
     ariaLabel: "Follow MINEGEN YOUTH on Instagram (opens in a new tab)",
   },
   {
     id: "linkedin",
     label: "LinkedIn",
     subtitle: "Connect professionally",
-    href: "https://www.linkedin.com/in/minegen-youth-7a4265455",
+    href: "https://www.linkedin.com/in/minegen-youth-7a4265455?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
     ariaLabel: "Connect with MINEGEN YOUTH on LinkedIn (opens in a new tab)",
   },
 ];
