@@ -53,14 +53,14 @@ export function Header() {
         }`}
       >
         {/* Main nav row */}
-        <div className="container-site flex items-center justify-between gap-3 py-3 lg:py-4">
+        <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12 flex items-center justify-between gap-2 sm:gap-3 py-3 lg:py-4">
           <Link
             href="/"
-            className="flex items-center gap-2.5 sm:gap-3 group shrink-0 min-w-0"
+            className="flex items-center gap-2 sm:gap-3 group min-w-0 flex-1 lg:flex-initial lg:shrink-0"
             aria-label={`${SITE.name} home`}
           >
             <OrbitingLogo
-              sizeClass="w-[42px] h-[42px] sm:w-[52px] sm:h-[52px]"
+              sizeClass="w-[38px] h-[38px] sm:w-[52px] sm:h-[52px]"
               paddingClass="p-[3px] sm:p-[4px]"
               imageSize={44}
               ringColor={
@@ -68,19 +68,19 @@ export function Header() {
                   ? "rgba(212, 175, 55, 0.62)"
                   : "rgba(197, 160, 40, 0.55)"
               }
-              particleSizeClass="w-[5px] h-[5px]"
+              particleSizeClass="w-[4.5px] h-[4.5px] sm:w-[5px] sm:h-[5px]"
               alt="MINEGEN YOUTH logo"
               priority
             />
             <div className="flex flex-col leading-none min-w-0">
               <span
-                className="font-display text-sm sm:text-base md:text-lg font-semibold tracking-tight transition-colors whitespace-nowrap"
+                className="font-display text-[0.85rem] sm:text-base md:text-lg font-semibold tracking-tight transition-colors truncate"
                 style={isOverHero ? { color: "#faf5ed" } : { color: "#0b1f4d" }}
               >
                 {SITE.name}
               </span>
               <span
-                className="font-mono text-[0.48rem] sm:text-[0.55rem] uppercase tracking-[0.16em] sm:tracking-[0.18em] mt-0.5 whitespace-nowrap"
+                className="font-mono text-[0.44rem] sm:text-[0.55rem] uppercase tracking-[0.1em] sm:tracking-[0.18em] mt-0.5 truncate"
                 style={isOverHero ? { color: "#d4af37" } : { color: "#c5a028" }}
               >
                 Discover · Develop · Extract
@@ -183,17 +183,17 @@ export function Header() {
           </div>
 
           {/* Mobile social icons + menu toggle */}
-          <div className="flex lg:hidden items-center gap-2 shrink-0">
+          <div className="flex lg:hidden items-center gap-1.5 sm:gap-2 shrink-0">
             {SOCIAL_LINKS.map((social) => (
               <HeaderSocialLink
                 key={social.id}
                 social={social}
                 isOverHero={isOverHero}
-                sizeClass="w-9 h-9"
+                sizeClass="w-8 h-8 sm:w-9 sm:h-9"
               />
             ))}
             <button
-              className="w-10 h-10 inline-flex items-center justify-center cursor-pointer"
+              className="w-9 h-9 sm:w-10 sm:h-10 inline-flex items-center justify-center shrink-0 cursor-pointer"
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
               aria-expanded={mobileOpen}
