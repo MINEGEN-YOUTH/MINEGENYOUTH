@@ -35,9 +35,9 @@ export default function OutcomesPage() {
           <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {OUTCOMES.map((o, i) => (
               <Reveal key={o.title} delay={i * 70}>
-                <div className="bg-white border border-ink-600/30 p-7 h-full card-vibrate card-glow">
+                <div className="bg-white p-7 h-full mgy-card card-vibrate card-glow">
                   <div className="flex items-start gap-4">
-                    <div className="flex-shrink-0 w-11 h-11 border flex items-center justify-center" style={{ borderColor: "#c5a028", color: "#c5a028" }}>
+                    <div className="flex-shrink-0 w-11 h-11 rounded-[12px] border flex items-center justify-center" style={{ borderColor: "#c5a028", color: "#c5a028" }}>
                       <TrendingUp className="w-5 h-5" />
                     </div>
                     <div>

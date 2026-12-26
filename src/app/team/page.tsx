@@ -3,6 +3,7 @@ import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { IMAGES } from "@/lib/images";
 import { MEMBERS, TOTAL_MEMBERS, DISCIPLINES, LEADERSHIP } from "@/lib/data";
+import { CountUpStat } from "@/components/ui/CountUpStat";
 import { Award } from "lucide-react";
 
 export const metadata = {
@@ -41,9 +42,9 @@ export default function TeamPage() {
           <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {LEADERSHIP.map((leader, i) => (
               <Reveal key={`${leader.position}-${leader.name}`} delay={i * 70}>
-                <div className="bg-white border border-ink-600/30 p-7 h-full flex flex-col card-vibrate card-glow">
+                <div className="bg-white p-7 h-full flex flex-col mgy-card card-vibrate card-glow">
                   <div className="flex items-start gap-4 mb-5">
-                    <div className="flex-shrink-0 w-12 h-12 border flex items-center justify-center" style={{ borderColor: "#c5a028", color: "#c5a028", background: "rgba(197,160,40,0.08)" }}>
+                    <div className="flex-shrink-0 w-12 h-12 rounded-[12px] border flex items-center justify-center" style={{ borderColor: "#c5a028", color: "#c5a028", background: "rgba(197,160,40,0.08)" }}>
                       <Award className="w-5 h-5" />
                     </div>
                     <div>
@@ -71,7 +72,7 @@ export default function TeamPage() {
               <Reveal><span className="eyebrow">Registered members</span></Reveal>
               <Reveal delay={80}>
                 <h2 className="display-2 mt-5 text-fg-light">
-                  All {TOTAL_MEMBERS} members
+                  All <CountUpStat value={TOTAL_MEMBERS} /> members
                 </h2>
               </Reveal>
             </div>
@@ -86,8 +87,8 @@ export default function TeamPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {MEMBERS.map((m, i) => (
               <Reveal key={m.index} delay={Math.min(i * 40, 200)}>
-                <div className="bg-white border border-ink-600/30 p-6 h-full flex items-start gap-4">
-                  <div className="flex-shrink-0 w-12 h-12 border flex items-center justify-center font-mono text-sm" style={{ borderColor: "#c5a028", color: "#c5a028" }}>
+                <div className="bg-white p-6 h-full flex items-start gap-4 mgy-card">
+                  <div className="flex-shrink-0 w-12 h-12 rounded-[12px] border flex items-center justify-center font-mono text-sm" style={{ borderColor: "#c5a028", color: "#c5a028" }}>
                     {m.index}
                   </div>
                   <div className="flex-1 min-w-0">
@@ -114,8 +115,10 @@ export default function TeamPage() {
           <div className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
             {DISCIPLINES.map((d, i) => (
               <Reveal key={d.id} delay={i * 60}>
-                <div className="bg-white border border-ink-600/30 p-5 text-center">
-                  <div className="font-display text-4xl font-light" style={{ color: "#c5a028" }}>{d.count}</div>
+                <div className="bg-white p-5 text-center mgy-card">
+                  <div className="font-display text-4xl font-light" style={{ color: "#c5a028" }}>
+                    <CountUpStat value={d.count} />
+                  </div>
                   <div className="font-mono text-[0.55rem] uppercase tracking-[0.14em] text-fg-muted mt-1">members</div>
                   <div className="font-display text-xs text-fg-light mt-3 leading-tight">{d.name}</div>
                 </div>

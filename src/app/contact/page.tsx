@@ -78,7 +78,7 @@ export default function ContactPage() {
               </Reveal>
 
               <Reveal delay={200}>
-                <div className="bg-white border border-ink-600/30 p-6">
+                <div className="bg-white p-6 mgy-card">
                   <div className="flex items-center gap-2 mb-3">
                     <Phone className="w-4 h-4" style={{ color: "#c5a028" }} />
                     <span className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-fg-light">Phone</span>
@@ -88,7 +88,7 @@ export default function ContactPage() {
               </Reveal>
 
               <Reveal delay={260}>
-                <div className="bg-white border border-ink-600/30 p-6">
+                <div className="bg-white p-6 mgy-card">
                   <div className="flex items-center gap-2 mb-3">
                     <MapPin className="w-4 h-4" style={{ color: "#c5a028" }} />
                     <span className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-fg-light">Location</span>
@@ -99,7 +99,7 @@ export default function ContactPage() {
               </Reveal>
 
               <Reveal delay={320}>
-                <div className="bg-white border border-ink-600/30 p-6">
+                <div className="bg-white p-6 mgy-card">
                   <div className="flex items-center gap-2 mb-3">
                     <GraduationCap className="w-4 h-4" style={{ color: "#c5a028" }} />
                     <span className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-fg-light">Institution</span>
@@ -110,7 +110,7 @@ export default function ContactPage() {
               </Reveal>
 
               <Reveal delay={380}>
-                <div className="bg-white border border-ink-600/30 p-6">
+                <div className="bg-white p-6 mgy-card">
                   <div className="flex items-center gap-2 mb-3">
                     <Globe className="w-4 h-4" style={{ color: "#c5a028" }} />
                     <span className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-fg-light">Official Social Channels</span>

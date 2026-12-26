@@ -122,7 +122,7 @@ export function Header() {
 
                   {item.children && openDropdown === item.label && (
                     <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 w-[340px]">
-                      <div className="bg-white border border-ink-600/30 shadow-2xl shadow-black/10">
+                      <div className="bg-white border border-ink-600/30 rounded-[14px] overflow-hidden shadow-2xl shadow-black/10">
                         <div className="px-5 py-4 border-b border-ink-600/20">
                           <span
                             className="font-mono text-[0.6rem] uppercase tracking-[0.22em]"

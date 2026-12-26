@@ -7,7 +7,9 @@ import { SITE } from "@/lib/site";
 import { ACTIVITIES, PHASES, VALUES, OPERATING_AREA, TOTAL_MEMBERS, DISCIPLINES } from "@/lib/data";
 import { OperationsMapClient } from "@/components/common/OperationsMapClient";
 import { HeroSlideshow } from "@/components/common/HeroSlideshow";
-import { ArrowRight, ArrowUpRight, Download, FileText, MapPin } from "lucide-react";
+import { CountUpStat } from "@/components/ui/CountUpStat";
+import { OrbitalAccent } from "@/components/ui/OrbitalAccent";
+import { ArrowRight, ArrowUpRight, Download, FileText } from "lucide-react";
 
 export default function Home() {
   return (
@@ -19,14 +21,14 @@ export default function Home() {
         <div className="relative z-10 flex-1 flex items-center pt-32 pb-20">
           <div className="container-site w-full">
             <div className="max-w-4xl">
-              <div className="flex items-center gap-3 mb-8">
+              <div className="flex items-center gap-3 mb-8 hero-reveal">
                 <span className="h-px w-12" style={{ background: "#d4af37" }} />
                 <span className="font-mono text-[0.7rem] uppercase tracking-[0.24em]" style={{ color: "#d4af37" }}>
                   University of Dar es Salaam · School of Mines & Geosciences
                 </span>
               </div>
 
-              <h1 className="font-display font-light text-[2.75rem] md:text-[4rem] lg:text-[5rem] leading-[1] tracking-tight" style={{ color: "#faf5ed" }}>
+              <h1 className="font-display font-light text-[2.75rem] md:text-[4rem] lg:text-[5rem] leading-[1] tracking-tight hero-reveal hero-reveal-delay-1" style={{ color: "#faf5ed" }}>
                 Discover. Develop. Extract —
                 <br />
                 <span className="italic font-light" style={{ color: "#d4af37" }}>
@@ -36,7 +38,7 @@ export default function Home() {
                 mineral value chain.
               </h1>
 
-              <p className="mt-8 text-lg md:text-xl leading-relaxed max-w-2xl" style={{ color: "#e2d4ba" }}>
+              <p className="mt-8 text-lg md:text-xl leading-relaxed max-w-2xl hero-reveal hero-reveal-delay-2" style={{ color: "#e2d4ba" }}>
                 Mine Generation Youth is a youth mining enterprise from the
                 University of Dar es Salaam, participating in the Mining for a
                 Brighter Tomorrow (MBT) programme. We operate across small-scale
@@ -44,18 +46,18 @@ export default function Home() {
                 Tanzania.
               </p>
 
-              <div className="mt-10 flex flex-wrap items-center gap-4">
+              <div className="mt-10 flex flex-wrap items-center gap-4 hero-reveal hero-reveal-delay-3">
                 <Link
                   href="/operations"
-                  className="group inline-flex items-center gap-3 font-mono text-[0.72rem] uppercase tracking-[0.14em] px-7 py-4 transition-all"
-                  style={{ background: "#c5a028", color: "#0b1f4d" }}
+                  className="group inline-flex items-center gap-3 rounded-[10px] font-mono text-[0.72rem] uppercase tracking-[0.14em] px-7 py-4 transition-all duration-300 hover:brightness-105"
+                  style={{ background: "#c5a028", color: "#0b1f4d", fontWeight: 600 }}
                 >
                   Our core activities
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
                 <Link
                   href="/about"
-                  className="group inline-flex items-center gap-3 border font-mono text-[0.72rem] uppercase tracking-[0.14em] px-7 py-4 transition-all"
+                  className="group inline-flex items-center gap-3 rounded-[10px] border font-mono text-[0.72rem] uppercase tracking-[0.14em] px-7 py-4 transition-all duration-300 hover:border-[#d4af37]/70 hover:bg-[#061535]/40"
                   style={{ borderColor: "rgba(250,245,237,0.3)", color: "#faf5ed" }}
                 >
                   About our group
@@ -98,7 +100,12 @@ export default function Home() {
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-12 lg:gap-20 items-start">
             <div>
-              <Reveal><span className="eyebrow">Who we are</span></Reveal>
+              <Reveal>
+                <div className="flex items-center gap-3">
+                  <OrbitalAccent sizeClass="w-8 h-8" />
+                  <span className="eyebrow">Who we are</span>
+                </div>
+              </Reveal>
               <Reveal delay={80}>
                 <h2 className="display-2 mt-6 text-fg-light">
                   A youth mining enterprise built on{" "}
@@ -134,16 +141,14 @@ export default function Home() {
 
           {/* Stats */}
           <Reveal delay={120}>
-            <div className="mt-16 md:mt-24 grid grid-cols-2 md:grid-cols-4 border-t border-l border-ink-600/40">
-              {SITE.stats.map((s, i) => (
+            <div className="mt-16 md:mt-24 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5">
+              {SITE.stats.map((s) => (
                 <div
                   key={s.label}
-                  className={`p-6 md:p-8 border-r border-b border-ink-600/40 ${
-                    i % 2 === 1 ? "border-r-0 md:border-r" : ""
-                  }`}
+                  className="bg-white border p-6 md:p-8 mgy-card"
                 >
                   <div className="stat-number" style={{ color: "#c5a028" }}>
-                    {s.value}
+                    <CountUpStat value={s.value} />
                     <span style={{ color: "#a88820" }}>{s.suffix}</span>
                   </div>
                   <div className="mt-3 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-fg-light">
@@ -182,8 +187,8 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {ACTIVITIES.map((a, i) => (
               <Reveal key={a.id} delay={i * 80}>
-                <div className="bg-white border border-ink-600/30 h-full flex flex-col group hover:border-copper-500 card-vibrate">
-                  <div className="relative aspect-[4/3] overflow-hidden img-zoom border-b border-ink-600/30">
+                <div className="bg-white border h-full flex flex-col group overflow-hidden mgy-card">
+                  <div className="relative aspect-[4/3] overflow-hidden img-zoom border-b border-ink-600/20">
                     <Image
                       src={a.image}
                       alt={a.name}
@@ -192,7 +197,7 @@ export default function Home() {
                       className="object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0b1f4d]/60 via-transparent to-transparent" />
-                    <div className="absolute top-4 left-4 font-mono text-[0.62rem] uppercase tracking-[0.22em] px-2.5 py-1" style={{ background: "rgba(6,21,53,0.85)", color: "#d4af37" }}>
+                    <div className="absolute top-4 left-4 rounded-[8px] font-mono text-[0.62rem] uppercase tracking-[0.22em] px-2.5 py-1" style={{ background: "rgba(6,21,53,0.85)", color: "#d4af37" }}>
                       Activity {a.index}
                     </div>
                   </div>
@@ -233,7 +238,7 @@ export default function Home() {
               <Reveal delay={200}>
                 <div className="mt-8 grid grid-cols-2 gap-4">
                   {OPERATING_AREA.context.map((c) => (
-                    <div key={c.label} className="border border-ink-600/30 bg-white p-4">
+                    <div key={c.label} className="border bg-white p-5 mgy-card">
                       <div className="font-mono text-[0.55rem] uppercase tracking-[0.18em] text-fg-muted">{c.label}</div>
                       <div className="font-display text-base text-fg-light mt-1">{c.value}</div>
                     </div>
@@ -242,12 +247,8 @@ export default function Home() {
               </Reveal>
             </div>
             <Reveal delay={120}>
-              <div className="relative h-[480px] border border-ink-600/30 bg-ink-850">
+              <div className="relative h-[460px] sm:h-[500px] border border-[#334155] rounded-[18px] overflow-hidden shadow-lg bg-[#0b1628]">
                 <OperationsMapClient />
-                <div className="absolute top-4 left-4 z-[400] font-mono text-[0.6rem] uppercase tracking-[0.18em] bg-white/90 px-3 py-1.5 border border-ink-600/30" style={{ color: "#0b1f4d" }}>
-                  <MapPin className="inline w-3 h-3 mr-1" style={{ color: "#c5a028" }} />
-                  Operating Area · Geita Region
-                </div>
               </div>
             </Reveal>
           </div>
@@ -309,12 +310,12 @@ export default function Home() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
             {DISCIPLINES.map((d, i) => (
               <Reveal key={d.id} delay={i * 60}>
-                <div className="bg-white border border-ink-600/30 p-6 h-full flex flex-col card-vibrate card-glow">
-                  <div className="relative aspect-square overflow-hidden mb-4 img-zoom">
+                <div className="bg-white border p-6 h-full flex flex-col mgy-card card-glow">
+                  <div className="relative aspect-square overflow-hidden rounded-[12px] mb-4 img-zoom">
                     <Image src={d.image} alt={d.name} fill sizes="(max-width: 768px) 50vw, 20vw" className="object-cover" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0b1f4d]/40 to-transparent" />
-                    <div className="absolute bottom-2 right-2 font-display text-3xl font-light" style={{ color: "#d4af37" }}>
-                      {d.count}
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0b1f4d]/45 to-transparent" />
+                    <div className="absolute bottom-2.5 right-3 font-display text-3xl font-light" style={{ color: "#d4af37" }}>
+                      <CountUpStat value={d.count} />
                     </div>
                   </div>
                   <h3 className="font-display text-base text-fg-light leading-tight">{d.name}</h3>
@@ -355,7 +356,7 @@ export default function Home() {
       <section className="section-pad border-b border-ink-600/30" style={{ background: "var(--color-ink-900)" }} id="brochure">
         <Container size="wide">
           <Reveal>
-            <div className="bg-white border border-ink-600/30 grid grid-cols-1 lg:grid-cols-[0.95fr_1.15fr] overflow-hidden shadow-sm">
+            <div className="bg-white border grid grid-cols-1 lg:grid-cols-[0.95fr_1.15fr] overflow-hidden mgy-card">
               {/* Visual A4 Brochure Cover Preview */}
               <div
                 className="relative p-8 sm:p-10 lg:p-12 flex flex-col justify-between min-h-[340px] overflow-hidden"
@@ -421,7 +422,10 @@ export default function Home() {
 
               {/* Brochure Copy & Download Actions */}
               <div className="p-8 sm:p-10 lg:p-12 flex flex-col justify-center">
-                <span className="eyebrow">Company Profile</span>
+                <div className="flex items-center gap-3">
+                  <OrbitalAccent sizeClass="w-8 h-8" />
+                  <span className="eyebrow">Company Profile</span>
+                </div>
                 <h2 className="display-2 mt-5 text-fg-light">
                   Download Our{" "}
                   <span className="italic-accent">Company Brochure.</span>
@@ -457,7 +461,7 @@ export default function Home() {
                   <a
                     href="/brochures/minegen-youth-company-brochure.pdf"
                     download="MINEGEN-YOUTH-Company-Brochure.pdf"
-                    className="group inline-flex items-center justify-center gap-3 font-mono text-[0.72rem] uppercase tracking-[0.14em] px-7 py-4 transition-all min-h-[48px] bg-[#c5a028] hover:bg-[#d4af37] text-[#0b1f4d] font-semibold"
+                    className="group inline-flex items-center justify-center gap-3 rounded-[10px] font-mono text-[0.72rem] uppercase tracking-[0.14em] px-7 py-4 transition-all duration-300 min-h-[48px] bg-[#c5a028] hover:bg-[#d4af37] text-[#0b1f4d] font-semibold"
                   >
                     <Download className="w-4 h-4 shrink-0" />
                     <span>Download Company Brochure (PDF)</span>
@@ -467,7 +471,7 @@ export default function Home() {
                     href="/brochures/minegen-youth-company-brochure.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center justify-center gap-2.5 border border-ink-600 hover:border-copper-500 text-fg-light hover:text-copper-600 font-mono text-[0.72rem] uppercase tracking-[0.14em] px-6 py-4 transition-colors min-h-[48px]"
+                    className="group inline-flex items-center justify-center gap-2.5 rounded-[10px] border border-ink-600 hover:border-copper-500 text-fg-light hover:text-copper-600 font-mono text-[0.72rem] uppercase tracking-[0.14em] px-6 py-4 transition-colors min-h-[48px]"
                   >
                     <FileText className="w-4 h-4 shrink-0" />
                     <span>Preview PDF</span>

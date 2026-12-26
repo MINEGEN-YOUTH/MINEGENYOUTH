@@ -73,7 +73,7 @@ export default function SustainabilityPage() {
               idx % 2 === 1 ? "lg:[&>*:first-child]:order-2" : ""
             }`}>
               <Reveal>
-                <div className="relative aspect-[4/3] overflow-hidden border border-ink-600/30 img-zoom">
+                <div className="relative aspect-[4/3] overflow-hidden border border-ink-600/30 rounded-[18px] img-zoom">
                   <Image src={p.image} alt={p.name} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
                   <div className="absolute top-4 left-4 font-mono text-[0.6rem] uppercase tracking-[0.2em] px-2.5 py-1" style={{ background: "rgba(6,21,53,0.85)", color: "#d4af37" }}>
                     Pillar {String(idx + 1).padStart(2, "0")}

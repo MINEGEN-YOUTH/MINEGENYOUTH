@@ -59,8 +59,8 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="bg-ink-850 border border-copper-700 p-10 text-center">
-        <div className="w-14 h-14 mx-auto border border-copper-500 flex items-center justify-center text-copper-400 mb-5">
+      <div className="bg-ink-850 border border-copper-700 rounded-[18px] p-10 text-center">
+        <div className="w-14 h-14 mx-auto rounded-[14px] border border-copper-500 flex items-center justify-center text-copper-400 mb-5">
           <Check className="w-7 h-7" />
         </div>
         <h3 className="font-display text-2xl text-fg-light">Message received</h3>
@@ -80,7 +80,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="bg-ink-850 border border-ink-700 p-7 md:p-9">
+    <form onSubmit={onSubmit} noValidate className="bg-ink-850 border border-ink-700 rounded-[18px] p-7 md:p-9">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <Field
           label="Full name"

@@ -5,7 +5,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { IMAGES } from "@/lib/images";
 import { ACTIVITIES, PHASES, OPERATING_AREA } from "@/lib/data";
 import { OperationsMapClient } from "@/components/common/OperationsMapClient";
-import { MapPin, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export const metadata = {
   title: "Operations",
@@ -38,7 +38,7 @@ export default function OperationsPage() {
             {ACTIVITIES.map((a, i) => (
               <Reveal key={a.id} delay={i * 60}>
                 <article id={a.id} className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center scroll-mt-32">
-                  <div className={`relative aspect-[4/3] overflow-hidden border border-ink-600/30 img-zoom ${i % 2 === 1 ? "lg:order-2" : ""}`}>
+                  <div className={`relative aspect-[4/3] overflow-hidden border border-ink-600/30 rounded-[18px] img-zoom ${i % 2 === 1 ? "lg:order-2" : ""}`}>
                     <Image src={a.image} alt={a.name} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
                     <div className="absolute top-4 left-4 font-mono text-[0.6rem] uppercase tracking-[0.2em] px-2.5 py-1" style={{ background: "rgba(6,21,53,0.85)", color: "#d4af37" }}>
                       Activity {a.index}
@@ -85,7 +85,7 @@ export default function OperationsPage() {
               <Reveal delay={200}>
                 <div className="mt-8 grid grid-cols-2 gap-4">
                   {OPERATING_AREA.context.map((c) => (
-                    <div key={c.label} className="bg-white border border-ink-600/30 p-4 card-vibrate card-glow">
+                    <div key={c.label} className="bg-white p-4 mgy-card card-vibrate card-glow">
                       <div className="font-mono text-[0.55rem] uppercase tracking-[0.18em] text-fg-muted">{c.label}</div>
                       <div className="font-display text-base text-fg-light mt-1">{c.value}</div>
                     </div>
@@ -94,12 +94,8 @@ export default function OperationsPage() {
               </Reveal>
             </div>
             <Reveal delay={120}>
-              <div className="relative h-[500px] border border-ink-600/30 bg-white">
+              <div className="relative h-[500px] border border-[#334155] rounded-[18px] overflow-hidden shadow-lg bg-[#0b1628]">
                 <OperationsMapClient />
-                <div className="absolute top-4 left-4 z-[400] font-mono text-[0.6rem] uppercase tracking-[0.18em] bg-white/90 px-3 py-1.5 border border-ink-600/30" style={{ color: "#0b1f4d" }}>
-                  <MapPin className="inline w-3 h-3 mr-1" style={{ color: "#c5a028" }} />
-                  Geita Region · Tanzania
-                </div>
               </div>
             </Reveal>
           </div>
@@ -127,7 +123,7 @@ export default function OperationsPage() {
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {PHASES.map((p, i) => (
               <Reveal key={p.index} delay={i * 70}>
-                <div className="bg-white border border-ink-600/30 p-7 h-full relative">
+                <div className="bg-white p-7 h-full relative mgy-card">
                   <div className="font-mono text-3xl font-light" style={{ color: "#c5a028" }}>{p.index}</div>
                   <h3 className="font-display text-lg text-fg-light mt-3">{p.name}</h3>
                   <p className="font-mono text-[0.6rem] uppercase tracking-[0.14em] mt-1" style={{ color: "#0b1f4d" }}>{p.summary}</p>
@@ -148,7 +144,7 @@ export default function OperationsPage() {
       <section className="section-pad" style={{ background: "var(--color-ink-850)" }}>
         <Container size="narrow">
           <Reveal>
-            <div className="bg-white border-l-4 p-7" style={{ borderColor: "#c5a028" }}>
+            <div className="bg-white border-l-4 p-7 mgy-card" style={{ borderLeftColor: "#c5a028" }}>
               <div className="font-mono text-[0.6rem] uppercase tracking-[0.18em] mb-2" style={{ color: "#c5a028" }}>Management & governance</div>
               <p className="body-text text-base leading-relaxed">
                 All activities are managed by the Executive Committee on behalf of

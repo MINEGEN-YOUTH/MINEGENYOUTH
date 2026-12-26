@@ -432,120 +432,212 @@ body {
 }
 
 /* ============================================================
-   Map pin — vibrating live pulse effect
+   PWA Opening Splash & Hero Entrance Reveals
    ============================================================ */
-@keyframes pin-vibrate {
-  0%, 100% { transform: translate(0, 0); }
-  20% { transform: translate(-1px, 0); }
-  40% { transform: translate(1px, 0); }
-  60% { transform: translate(0, -1px); }
-  80% { transform: translate(0, 1px); }
+@keyframes pwa-text-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
-@keyframes pin-ring-pulse {
-  0% { transform: scale(0.6); opacity: 0.9; }
-  100% { transform: scale(2.2); opacity: 0; }
+.pwa-splash-text {
+  animation: pwa-text-rise 650ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
 }
-.mgy-map-pin {
-  animation: pin-vibrate 0.8s ease-in-out infinite;
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
-.mgy-map-pin span {
-  position: relative;
+.hero-reveal {
+  animation: hero-fade-up 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-.mgy-map-pin span::before,
-.mgy-map-pin span::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  border: 2px solid #c5a028;
-  transform: translate(-50%, -50%);
-  animation: pin-ring-pulse 2s ease-out infinite;
-}
-.mgy-map-pin span::after {
-  animation-delay: 1s;
+.hero-reveal-delay-1 { animation-delay: 80ms; }
+.hero-reveal-delay-2 { animation-delay: 160ms; }
+.hero-reveal-delay-3 { animation-delay: 240ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pwa-splash-text,
+  .hero-reveal,
+  .hero-reveal-delay-1,
+  .hero-reveal-delay-2,
+  .hero-reveal-delay-3 {
+    animation: none;
+  }
 }
 
 /* ============================================================
-   Card hover vibration + lift effects
+   Geita GIS Map — pulsing golden marker & radar rings
    ============================================================ */
-@keyframes card-wiggle {
-  0%, 100% { transform: rotate(0deg) translateY(0); }
-  25% { transform: rotate(0.4deg) translateY(-2px); }
-  75% { transform: rotate(-0.4deg) translateY(-2px); }
+@keyframes gis-marker-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
+@keyframes gis-radar-sweep {
+  0% {
+    transform: translate(-50%, -50%) scale(0.45);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(3.1);
+    opacity: 0;
+  }
+}
+@keyframes gis-core-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 4px rgba(212, 175, 55, 0.25),
+      0 0 18px 4px rgba(212, 175, 55, 0.45);
+  }
+  50% {
+    box-shadow:
+      0 0 0 7px rgba(212, 175, 55, 0.14),
+      0 0 26px 8px rgba(212, 175, 55, 0.65);
+  }
+}
+.mgy-gis-marker {
+  background: transparent;
+  border: none;
+}
+.mgy-gis-pin-wrap {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: gis-marker-enter 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.mgy-gis-radar {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(212, 175, 55, 0.8);
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.18) 0%, transparent 70%);
+  animation: gis-radar-sweep 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  pointer-events: none;
+}
+.mgy-gis-radar--delayed {
+  animation-delay: 1.4s;
+}
+.mgy-gis-core {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3b8 0%, #d4af37 55%, #c5a028 100%);
+  border: 2.5px solid #0b1f33;
+  animation: gis-core-pulse 2.6s ease-in-out infinite;
+}
+
+/* ============================================================
+   Premium Card System (18px radius, subtle border, desktop-only lift)
+   ============================================================ */
+.mgy-card,
 .card-vibrate {
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.3s ease;
-}
-.card-vibrate:hover {
-  animation: card-wiggle 0.5s ease-in-out;
-  transform: translateY(-6px);
-  box-shadow: 0 12px 40px rgba(11, 31, 77, 0.15), 0 4px 12px rgba(197, 160, 40, 0.1);
-}
-
-/* Subtle continuous float for feature cards */
-@keyframes card-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-3px); }
-}
-.card-float:hover {
-  animation: card-float 3s ease-in-out infinite;
+  border-radius: 18px;
+  border-color: rgba(184, 165, 128, 0.42);
+  box-shadow:
+    0 2px 10px rgba(11, 31, 51, 0.04),
+    0 1px 3px rgba(11, 31, 51, 0.03);
+  transition:
+    transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 300ms ease;
 }
 
-/* Glow pulse on hover for cards with gold borders */
-@keyframes gold-glow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(197, 160, 40, 0); }
-  50% { box-shadow: 0 0 20px 4px rgba(197, 160, 40, 0.2); }
-}
-.card-glow:hover {
-  animation: gold-glow 2s ease-in-out infinite;
+@media (hover: hover) and (pointer: fine) {
+  .mgy-card:hover,
+  .card-vibrate:hover {
+    transform: translateY(-4px);
+    border-color: rgba(197, 160, 40, 0.65);
+    box-shadow:
+      0 14px 34px rgba(11, 31, 51, 0.1),
+      0 4px 14px rgba(197, 160, 40, 0.12);
+  }
+  .card-glow:hover {
+    box-shadow:
+      0 14px 34px rgba(11, 31, 51, 0.1),
+      0 0 22px 2px rgba(197, 160, 40, 0.16);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mgy-map-pin { animation: none; }
-  .mgy-map-pin span::before,
-  .mgy-map-pin span::after { animation: none; display: none; }
-  .card-vibrate:hover { animation: none; transform: none; }
-  .card-float:hover { animation: none; }
-  .card-glow:hover { animation: none; }
+  .mgy-gis-pin-wrap,
+  .mgy-gis-radar,
+  .mgy-gis-core {
+    animation: none;
+  }
+  .mgy-card,
+  .card-vibrate {
+    transition: none;
+  }
+  .mgy-card:hover,
+  .card-vibrate:hover {
+    transform: none;
+  }
 }
 
-/* Leaflet overrides */
+/* Leaflet GIS Dark Mode Overrides */
 .leaflet-container {
   position: relative;
   z-index: 1;
   isolation: isolate;
-  background: var(--color-ink-850) !important;
+  background: #0b1628 !important;
   font-family: var(--font-mono) !important;
 }
+.leaflet-tile-pane {
+  filter: invert(92%) hue-rotate(180deg) brightness(0.86) contrast(1.06) saturate(0.68);
+}
 .leaflet-popup-content-wrapper {
-  background: var(--color-ink-800) !important;
-  color: var(--color-fg-light) !important;
-  border: 1px solid var(--color-ink-600) !important;
-  border-radius: 2px !important;
-  box-shadow: 0 8px 30px rgba(0,0,0,0.6) !important;
+  background: #0b1f33 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(212, 175, 55, 0.45) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55) !important;
 }
 .leaflet-popup-tip {
-  background: var(--color-ink-800) !important;
-  border: 1px solid var(--color-ink-600) !important;
+  background: #0b1f33 !important;
+  border: 1px solid rgba(212, 175, 55, 0.45) !important;
 }
 .leaflet-popup-close-button {
-  color: var(--color-fg-muted) !important;
+  color: #cbd5e1 !important;
 }
 .leaflet-control-zoom a {
-  background: var(--color-ink-800) !important;
-  color: var(--color-fg-light) !important;
-  border: 1px solid var(--color-ink-600) !important;
+  background: #0b1f33 !important;
+  color: #faf5ed !important;
+  border: 1px solid #334155 !important;
+}
+.leaflet-control-zoom a:hover {
+  background: #122b45 !important;
+  color: #d4af37 !important;
 }
 .leaflet-control-attribution {
-  background: rgba(14,16,19,0.85) !important;
-  color: var(--color-fg-muted) !important;
+  background: rgba(11, 22, 40, 0.85) !important;
+  color: #94a3b8 !important;
+  font-size: 10px !important;
 }
 .leaflet-control-attribution a {
-  color: var(--color-copper-400) !important;
+  color: #d4af37 !important;
 }
 

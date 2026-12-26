@@ -5,6 +5,8 @@ import { Reveal } from "@/components/ui/Reveal";
 import { IMAGES } from "@/lib/images";
 import { SITE } from "@/lib/site";
 import { VALUES, OPERATING_AREA, TOTAL_MEMBERS, DISCIPLINES } from "@/lib/data";
+import { CountUpStat } from "@/components/ui/CountUpStat";
+import { OrbitalAccent } from "@/components/ui/OrbitalAccent";
 import { Compass, Eye, Shield, Users, Scale, TrendingUp, ArrowUpRight } from "lucide-react";
 
 export const metadata = {
@@ -38,7 +40,12 @@ export default function AboutPage() {
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-12 lg:gap-20 items-start">
             <div className="lg:sticky lg:top-32">
-              <Reveal><span className="eyebrow">Our mission</span></Reveal>
+              <Reveal>
+                <div className="flex items-center gap-3">
+                  <OrbitalAccent sizeClass="w-7 h-7" />
+                  <span className="eyebrow">Our mission</span>
+                </div>
+              </Reveal>
               <Reveal delay={80}>
                 <h2 className="display-2 mt-6 text-fg-light">
                   To participate fully in the <span className="italic-accent">mineral value chain</span> through legitimate, viable, and sustainable activities.
@@ -74,17 +81,17 @@ export default function AboutPage() {
           {/* Institution cards */}
           <Reveal delay={120}>
             <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-5">
-              <div className="bg-white border border-ink-600/30 p-7">
+              <div className="bg-white p-7 mgy-card">
                 <div className="font-mono text-[0.6rem] uppercase tracking-[0.18em] mb-2" style={{ color: "#c5a028" }}>Institution</div>
                 <div className="font-display text-lg text-fg-light">{SITE.institution}</div>
                 <div className="text-sm text-fg-muted mt-1">{SITE.school}</div>
               </div>
-              <div className="bg-white border border-ink-600/30 p-7">
+              <div className="bg-white p-7 mgy-card">
                 <div className="font-mono text-[0.6rem] uppercase tracking-[0.18em] mb-2" style={{ color: "#c5a028" }}>Programme</div>
                 <div className="font-display text-lg text-fg-light">{SITE.program}</div>
                 <div className="text-sm text-fg-muted mt-1">{SITE.ministry}</div>
               </div>
-              <div className="bg-white border border-ink-600/30 p-7">
+              <div className="bg-white p-7 mgy-card">
                 <div className="font-mono text-[0.6rem] uppercase tracking-[0.18em] mb-2" style={{ color: "#c5a028" }}>Operating Area</div>
                 <div className="font-display text-lg text-fg-light">{OPERATING_AREA.region}</div>
                 <div className="text-sm text-fg-muted mt-1">{OPERATING_AREA.country}</div>
@@ -108,8 +115,8 @@ export default function AboutPage() {
               const Icon = ICONS[v.icon] || Shield;
               return (
                 <Reveal key={v.title} delay={i * 60}>
-                  <div className="bg-white border border-ink-600/30 p-7 h-full card-vibrate card-glow">
-                    <div className="w-11 h-11 border flex items-center justify-center mb-5" style={{ borderColor: "#c5a028", color: "#c5a028" }}>
+                  <div className="bg-white p-7 h-full mgy-card card-vibrate card-glow">
+                    <div className="w-11 h-11 rounded-[12px] border flex items-center justify-center mb-5" style={{ borderColor: "#c5a028", color: "#c5a028" }}>
                       <Icon className="w-5 h-5" />
                     </div>
                     <h3 className="font-display text-xl text-fg-light">{v.title}</h3>
@@ -130,7 +137,7 @@ export default function AboutPage() {
               <Reveal><span className="eyebrow">Our team</span></Reveal>
               <Reveal delay={80}>
                 <h2 className="display-2 mt-6 text-fg-light">
-                  {TOTAL_MEMBERS} members, <span className="italic-accent">five disciplines.</span>
+                  <CountUpStat value={TOTAL_MEMBERS} /> members, <span className="italic-accent">five disciplines.</span>
                 </h2>
               </Reveal>
             </div>
@@ -143,8 +150,10 @@ export default function AboutPage() {
           <Reveal>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
               {DISCIPLINES.map((d) => (
-                <div key={d.id} className="bg-white border border-ink-600/30 p-5 card-vibrate card-glow">
-                  <div className="font-display text-3xl font-light" style={{ color: "#c5a028" }}>{d.count}</div>
+                <div key={d.id} className="bg-white p-5 mgy-card card-vibrate card-glow">
+                  <div className="font-display text-3xl font-light" style={{ color: "#c5a028" }}>
+                    <CountUpStat value={d.count} />
+                  </div>
                   <div className="font-mono text-[0.55rem] uppercase tracking-[0.14em] text-fg-muted mt-1">members</div>
                   <div className="font-display text-sm text-fg-light mt-3 leading-tight">{d.name}</div>
                 </div>

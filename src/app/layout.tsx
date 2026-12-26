@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PwaManager } from "@/components/pwa/PwaManager";
+import { PwaLaunchSplash } from "@/components/pwa/PwaLaunchSplash";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -97,6 +98,7 @@ export default function RootLayout({
       className={`${fraunces.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-ink-900 text-fg-light">
+        <PwaLaunchSplash />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
